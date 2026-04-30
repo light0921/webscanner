@@ -1,0 +1,93 @@
+# WebScanner 配置文件
+# 支持 YAML 格式，扫描时通过 --config 参数指定
+# 命令行参数优先级高于配置文件
+
+# ============ 全局设置 ============
+# 最大并发数
+concurrency: 50
+
+# 请求超时时间（秒）
+timeout: 10
+
+# 最大爬虫深度
+crawl_depth: 3
+
+# 爬虫最大 URL 数量
+crawl_max_urls: 500
+
+# ============ 代理设置 ============
+# 支持多个代理，轮换使用，留空则不使用代理
+# proxies:
+#   - http://127.0.0.1:7890
+#   - http://user:pass@127.0.0.1:8080
+proxies: []
+
+# ============ 重试设置 ============
+# 请求失败重试次数
+retry: 2
+
+# 重试间隔（秒）
+retry_delay: 1.0
+
+# ============ HTTP 设置 ============
+http:
+  # 是否跟随重定向
+  allow_redirects: true
+
+  # 是否验证 SSL 证书（扫描互联网目标时建议开启）
+  verify_ssl: false
+
+  # 自定义请求头（会覆盖默认头）
+  # headers:
+  #   X-Custom-Header: "value"
+
+  # 自定义 User-Agent
+  user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+
+# ============ Cookie / 登录 ============
+# 扫描需要登录认证的后台时，可预先填入 Cookie
+# auth_cookie: "PHPSESSID=abc123; security=low"
+
+# ============ 模块开关 ============
+modules:
+  # 信息收集（指纹/WAF/CMS）
+  info: true
+
+  # 资产发现（目录/备份/敏感文件）
+  asset: true
+
+  # 漏洞扫描（POC）
+  vuln: true
+
+  # 爬虫（自动发现更多 URL）
+  crawl: true
+
+  # 子域名发现
+  subdomain: false
+
+# ============ POC 黑白名单 ============
+# 要跳过的 POC（填 POC 类名，不带 POC 后缀）
+# skip_pocs:
+#   - WeakPass
+#   - HTTPHeaders
+
+# ============ 报告设置 ============
+report:
+  # 默认输出路径
+  output: "scan_report.html"
+
+  # 报告格式（html / json / csv / all）
+  format: "html"
+
+  # 是否在报告中包含响应头信息
+  include_headers: false
+
+  # 是否在报告中包含漏洞证据原文
+  include_evidence: true
+
+# ============ 速率限制 ============
+# 每秒最多请求数（0 表示不限）
+rate_limit: 0
+
+# 两次请求之间最小间隔（毫秒，0 表示不限）
+delay: 0

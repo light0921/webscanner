@@ -1,0 +1,23 @@
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+.idea/
+.vscode/
+*.egg-info/
+dist/
+build/
+
+# Runtime/test outputs
+converted_pocs/
+data/
+scan_report.html
+scan_result.txt
+scan_test_log.txt
+conversion_log.txt
+test_auth.py
+test_browser.ps1
+reports/*.md
+reports/__pycache__/
+
+nuclei-templates/
