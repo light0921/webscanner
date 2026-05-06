@@ -141,24 +141,24 @@ skip_pocs:
 - **DNS 记录枚举**：查询 MX/TXT/CNAME 记录提取子域名
 - **自动去重**：合并所有来源结果，输出完整子域名列表
 
-### 5. 漏洞扫描（vuln） — 115 个 POC
+### 5. 漏洞扫描（vuln） — 108 个 POC
 
 #### 通用漏洞 / OWASP 类
 
 | POC 名称 | 说明 |
 |----------|------|
-| SQLi | SQL注入 — 错误回显注入 + 布尔盲注 |
+| SQLi | SQL注入 — 错误回显注入 + 布尔盲注 + 时间盲注（13种）+ OOB 盲检测 |
 | XSS / XSSDOM / XSSStored | 反射型/DOM型/存储型 XSS |
 | LFI / FileInclusion | 本地文件包含 — 路径穿越检测 |
-| CMDi / CMDIAdvanced | 命令注入 — 多系统 payload + 盲注/OOB |
-| SSRF / SSRFAdvanced | 服务端请求伪造 — 27种 payload + 增强版 |
-| XXE / XXEInjection | XML外部实体 — DTD payload + HTTP/DNS/FTP OOB |
-| Deserialization | 反序列化 — Shiro/Fastjson/Log4j 通用检测 |
-| SSTI | 模板注入 — 14种模板引擎 payload |
+| CMDi | 命令注入 — 多系统 payload + OOB 盲检测（HTTP/DNS）+ 错误信息泄露 |
+| SSRF | 服务端请求伪造 — 24种 payload + 端点探测 + OOB 盲检测（HTTP） |
+| XXE | XML外部实体 — DTD payload + OOB 盲检测（HTTP/DNS/FTP）+ URL参数注入 |
+| Deserialization | 反序列化 — Shiro/Fastjson/Log4j 检测 + OOB 盲检测 |
+| SSTI | 模板注入 — 14种模板引擎 payload + OOB 盲检测（8种模板命令执行） |
 | WeakPass | 弱口令 — 常见后台路径 + 常用弱口令 |
 | SensitiveLeak | 敏感信息泄露 — 云密钥/JWT/数据库连接串/私钥 |
 | OpenRedirect | 开放重定向 — Location origin 比较 |
-| CORSMisconfig / CORSSecurity | CORS配置错误 — Origin反射/NULL信任/增强版 |
+| CORSMisconfig | CORS配置错误 — Origin反射/NULL信任/预检请求绕过 |
 | HTTPHeaders | 安全头缺失 — 7 个安全头检测 |
 | AuthBypass | 身份认证绕过 — JWT none 算法 + 默认凭证 |
 | IDOR | 越权访问 — ID参数遍历 + 整数注入检测 |
@@ -175,9 +175,10 @@ skip_pocs:
 | SSLTLSSecurity | SSL/TLS 配置/证书/协议检测 |
 | WebCacheDeception | Web 缓存欺骗攻击检测 |
 | HTTPMethodTampering | HTTP 方法篡改/访问控制绕过 |
+| Bypass40x | 40x 状态码绕过 — IP/Host/URL 伪造 + 方法/后缀/路径混淆 |
 | WebSocketSecurity | WebSocket 未加密/认证缺失 |
 | GraphQLIntrospection / GraphQLSecurity | GraphQL 内省/查询注入/拒绝服务 |
-| JWTVuln / JWTNoneAlgorithm | JWT 安全 — 无签名验证/弱密钥/空算法 |
+| JWTVuln | JWT 安全 — alg:none 基线对比绕过 + 弱密钥爆破 + Cookie/响应体提取 |
 | APISecurity | API 安全检测 |
 | CSRFBypass | CSRF 防护绕过检测 |
 | OAuthMisconfig / OAuthCSRF | OAuth 错误配置/CSRF |
@@ -185,7 +186,7 @@ skip_pocs:
 | PrototypePollution | JavaScript 原型污染检测 |
 | PasswordPolicy | 密码策略检测 |
 | FileUploadRCE | 文件上传 RCE 检测 |
-| BackupDiscovery / BackupFileExposure | 备份文件/敏感路径发现 |
+| BackupDiscovery | 备份文件/敏感路径发现 — 90+ 路径 + Magic Bytes 签名验证 |
 | CloudMetadataSSRF | 云元数据 SSRF (AWS/GCP/Azure) |
 
 #### 框架 / 中间件 RCE
@@ -193,12 +194,12 @@ skip_pocs:
 | POC 名称 | 说明 |
 |----------|------|
 | Struts2RCE | Apache Struts2 系列 RCE |
-| Log4j2RCE | CVE-2021-44228 Log4j2 JNDI注入 |
-| FastjsonRCE | Fastjson 反序列化 RCE |
-| ShiroDeserialization | Apache Shiro 反序列化 RCE |
+| Log4j2RCE | CVE-2021-44228 Log4j2 JNDI注入 + OOB 盲检测 |
+| FastjsonRCE | Fastjson 反序列化 RCE + JNDI OOB 盲检测 |
+| ShiroDeserialization | Apache Shiro 反序列化 RCE + URLDNS OOB 盲检测（15 Key） |
 | JacksonDeserialization | Jackson/Jodd 反序列化 |
 | CommonRCE | 通用框架RCE (Spring/Tomcat/ActiveMQ/Nacos/WebLogic/Jenkins) |
-| SpringActuator | Spring Actuator 端点暴露 |
+| SpringActuator | Spring Actuator 端点暴露 — 46+ 端点 + 敏感/非敏感分级 |
 | Spring4Shell | Spring4Shell CVE-2022-22965 |
 | SwaggerExposure | Swagger/OpenAPI 文档暴露 |
 | ThinkPHPRCE | ThinkPHP 多版本 RCE |
@@ -290,7 +291,7 @@ skip_pocs:
 | YisaitongCDG | 亿赛通 CDG | DLP 文档安全 (军工) — 文件读取/SQL注入 |
 | QianxinEDR | 奇安信 天擎 EDR | 终端管理 API 未授权 + 策略泄露 |
 
-> **OOB 盲打支持**：Log4j2RCE、SSRF、XXE、CMDi 四个 POC 在启用 `--oob` 时支持 OOB 反连验证，可检测无回显的盲打漏洞。
+> **OOB 盲打支持**：SQLi、SSTI、CMDi、SSRF、XXE、Fastjson、Log4j、Shiro 共 8 类 POC 在启用 `--oob` 时支持 OOB 反连验证，可检测无回显的盲打漏洞。
 
 ## 架构
 
@@ -307,7 +308,10 @@ webscanner/
 │   ├── crawler.py           # 爬虫（递归链接+参数提取）
 │   ├── subdomain_discovery.py  # 子域名发现
 │   ├── vuln_scan.py         # 漏洞扫描调度（POC注册表）
-│   │   └── poc/             # POC 检测插件（115个）
+│   │   └── poc/             # POC 检测插件（108个）
+│   ├── encoders/            # 编码器模块（Ghost Bits WAF 绕过）
+│   │   ├── base.py          # BaseEncoder 抽象基类
+│   │   └── ghost_bits.py    # Ghost Bits 编码器（4种技术）
 │   ├── oob/                 # OOB 反连平台（HTTP/DNS回调）
 │   │   ├── server.py        # HTTP/DNS 服务
 │   │   ├── client.py        # Token 管理 + 轮询
@@ -348,6 +352,81 @@ webscanner/
 - **多方法支持**：GET/POST/PUT/DELETE/HEAD/OPTIONS
 - **响应缓存**：LRU 缓存（200条/60秒），被动检测自动命中
 - **WAF 避让**：自适应延迟 + 代理轮换，自动降速绕过 WAF
+
+## Ghost Bits 编码器（WAF 绕过）
+
+基于 Black Hat Asia 26 "Cast Attack: A New Threat Posed by Ghost Bits in Java" 研究，利用 Java `char→byte` 隐式截断特性生成 WAF 不可见但后端可解析的编码变体。
+
+### 原理
+
+Java 中 `char` 是 16 位，`byte` 是 8 位。当 Unicode 字符被截断为 byte 时：
+- **Jetty Hex Collapse**：`%2>` 中的 `>` 经 `TypeUtil.convertHexDigit` 位运算坍缩为 `E`，最终 `.` (0x2E)
+- **Unicode Byte Cast**：U+4E2E `丮` 的低 8 位 `0x2E` = ASCII `.`
+- **Full-Width Encoding**：全角 `．` (U+FF0E) 被 Spring `uriDecode` 还原为 `.`
+
+WAF 看到的是无害 Unicode，后端解析后变成攻击 payload。
+
+### 编码技术
+
+| 技术 | 说明 | 绕过场景 |
+|------|------|----------|
+| `jetty_hex` | 非 hex 字符坍缩（`>`→`E`，`?`→`F`） | Jetty/Spring/Undertow URL 解码 |
+| `unicode_cast` | CJK 字符低 8 位截断 | SMTP 注入、Tomcat 文件上传 |
+| `fullwidth` | 全角 ASCII 等价字符 | Spring 路径穿越 |
+| `combo` | 混合编码，自动生成 30+ 变体 | 综合绕过 |
+
+### 使用方式
+
+编码器自动集成到 POC 中，**当检测到 WAF 时自动启用**：
+
+```python
+# POC 中使用（自动）
+async def check(self):
+    payload = "../../etc/passwd"
+    if self.http.waf_detected:
+        variants = self.encode_path_traversal(payload)
+        # variants = ["%2>%2>/etc/passwd", "..%EF%BC%8Fetc/passwd", ...]
+```
+
+手动使用：
+
+```python
+from modules.encoders import encode, get_encoder
+
+# Ghost Bits 编码
+variants = encode("' OR 1=1--")
+# 路径穿越专用
+from modules.encoders import encode_path_traversal
+paths = encode_path_traversal("../../etc/passwd", max_variants=30)
+```
+
+## 40x 状态码绕过
+
+基于 Bu-40xbypass 工具思路，当目标返回 400-403、405-499 状态码时，自动尝试 6 种绕过策略。
+
+### 绕过策略
+
+| 策略 | 技术手段 | 典型场景 |
+|------|----------|----------|
+| **IP 伪造** | X-Forwarded-For, X-Real-IP, X-Client-IP 等 18 种 Header | 反向代理/IP 白名单绕过 |
+| **Host 伪造** | X-Forwarded-Host, X-Host, Host | 虚拟主机/域名白名单绕过 |
+| **URL 伪造** | X-Original-URL, X-Rewrite-URL | IIS/Nginx URL 重写绕过 |
+| **HTTP 方法混淆** | TRACE, PURGE, CONNECT 等 9 种方法 | 方法级访问控制绕过 |
+| **后缀混淆** | .html, .php, .json 等 22 种后缀 | 文件类型限制绕过 |
+| **路径混淆** | /..;/, /%2e/, // 等 17 种变体 | 路径规范化绕过 |
+
+### 使用方式
+
+作为独立 POC 自动运行，也可在其他 POC 中手动调用：
+
+```python
+# 其他 POC 中遇到 403 时自动尝试绕过
+resp = await self.http.get(url)
+if resp and resp["status"] == 403:
+    resp = await self.bypass_40x(url)
+    if resp and resp["status"] == 200:
+        # 绕过成功，继续检测
+```
 
 ## OOB 反连平台（盲打漏洞检测）
 
@@ -393,10 +472,14 @@ python scanner.py -t http://target.com --oob --oob-http-port 18080 --oob-dns-por
 
 | POC | 检测模式 | OOB 验证方式 |
 |-----|----------|-------------|
-| Log4j2 RCE | JNDI 注入 → DNS 查询 | `${jndi:ldap://{token}.oob.local/a}` |
+| SQLi | 数据库出站请求 → DNS/HTTP 回调 | MySQL LOAD_FILE UNC / SQL Server xp_dirtree / PostgreSQL COPY PROGRAM / Oracle UTL_HTTP |
+| SSTI | 模板引擎命令执行 → HTTP 回调 | Jinja2/Twig/Freemarker/Velocity/Thymeleaf/Smarty `curl {oob_url}` |
+| CMDi | 命令执行 → HTTP/DNS 回调 | `curl {oob_url}` / `nslookup {token}.oob.local` |
 | SSRF | 出站请求 → HTTP 回调 | 发送 OOB URL 作为参数 |
 | XXE | DTD 外部引用 → HTTP 回调 | `<!ENTITY xxe SYSTEM "{oob_url}">` |
-| CMDi | 命令执行 → HTTP/DNS 回调 | `curl {oob_url}` / `nslookup {token}.oob.local` |
+| Fastjson | JNDI 注入 → DNS 回调 | JdbcRowSetImpl RMI/LDAP + BasicDataSource MySQL |
+| Log4j | JNDI 注入 → DNS 回调 | `${jndi:ldap://{token}.oob.local/a}` (HTTP头 + GET参数) |
+| Shiro | 反序列化 URLDNS → DNS 回调 | AES 加密 URLDNS gadget + 15 个常见默认 Key |
 
 > 当 `--oob` 未启用时，上述 POC 自动回退到原有检测逻辑（有回显模式 / interact.sh）。
 
@@ -793,6 +876,18 @@ class MyPOCPOC(BasePOC):
 
 POC 类必须继承 `BasePOC` 并实现 `async def check(self)` 方法。
 
+### POC 内置能力
+
+| 方法 | 说明 |
+|------|------|
+| `self.encode_payload(payload)` | Ghost Bits 编码，返回变体列表 |
+| `self.encode_path_traversal(path)` | 路径穿越专用编码，返回变体列表 |
+| `self.bypass_40x(url)` | 40x 状态码绕过，返回成功响应或 None |
+| `self.discover_insertion_points()` | 自动发现所有注入点 |
+| `self.get_params(defaults)` | 合并爬虫发现的参数和默认参数 |
+| `self.http.oob` | OOB 反连平台实例（需 `--oob` 启用） |
+| `self.http.waf_detected` | WAF 检测结果，为 True 时自动启用编码绕过 |
+
 ## 输出示例
 
 ```
@@ -807,8 +902,8 @@ POC 类必须继承 `BasePOC` 并实现 `async def check(self)` 方法。
   [爬虫] 完成，发现 156 个URL
   [信息收集] 技术指纹识别 → Apache, PHP
   [信息收集] CMS识别 → WordPress
-  [漏洞扫描] 加载 115 个POC
-  [漏洞扫描] 加载 115 个POC → https://example.com/api/user?id=1
+  [漏洞扫描] 加载 108 个POC
+  [漏洞扫描] 加载 108 个POC → https://example.com/api/user?id=1
 --------------------------------------------------
 扫描完成. 结果: 严重0 高危1 中危2 低危3 信息8
 [+] 报告已保存: C:\...\scan_report.html

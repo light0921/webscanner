@@ -252,6 +252,35 @@ class CMDiPOC(BasePOC):
                         ))
                         return True
 
+        # 错误信息泄露检测
+        error_payloads = [
+            "; invalid_command_xyz",
+            "| invalid_command_xyz",
+            "& invalid_command_xyz",
+        ]
+        error_keywords = [
+            "command not found", "not recognized", "syntax error",
+            "is not a valid", "unknown command", "错误的命令",
+            "sh:", "bash:", "cmd.exe",
+        ]
+        for param in params_to_test[:5]:
+            for payload in error_payloads:
+                test_url = f"{self.target.url}?{param}={payload}"
+                resp = await self.http.get(test_url)
+                if not resp:
+                    continue
+                text = resp.get("text", "").lower()
+                for kw in error_keywords:
+                    if kw in text and kw not in base_text.lower():
+                        self.logger.add_result(ScanResult(
+                            module="漏洞扫描", name=self.name, severity=self.severity,
+                            target=test_url,
+                            detail=f"参数 {param} 可能存在命令注入 (错误信息泄露)",
+                            evidence=f"Payload: {payload}\n响应包含命令错误信息: {kw}",
+                            solution="禁止将用户输入拼接到系统命令；配置自定义错误处理"
+                        ))
+                        return True
+
         # OOB 盲命令注入检测
         if self.http.oob:
             return await self._check_oob_legacy(params_to_test)
