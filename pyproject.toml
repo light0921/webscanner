@@ -1,0 +1,93 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "webscanner"
+version = "0.2.0"
+description = "Web 安全漏洞扫描器 — 108 POC 模块，异步引擎，支持 OOB 反连、Nuclei 模板兼容、Ghost Bits WAF 绕过"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "light0921"},
+]
+keywords = [
+    "security", "vulnerability-scanner", "web-security",
+    "poc", "penetration-testing", "bug-bounty",
+    "owasp", "waf-bypass", "oob-detection",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Information Technology",
+    "Intended Audience :: System Administrators",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security",
+    "Topic :: Internet :: WWW/HTTP",
+    "Topic :: Software Development :: Testing",
+]
+requires-python = ">=3.10"
+dependencies = [
+    "aiohttp>=3.9.0",
+    "aiofiles>=23.0.0",
+    "beautifulsoup4>=4.12.0",
+    "cryptography>=41.0.0",
+    "dnspython>=2.4.0",
+    "jinja2>=3.1.0",
+    "lxml>=4.9.0",
+    "mmh3>=4.1.0",
+    "pyjwt>=2.8.0",
+    "pyyaml>=6.0",
+    "requests>=2.31.0",
+    "tldextract>=5.1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "pytest-cov>=4.0",
+    "ruff>=0.3",
+    "black>=24.0",
+    "mypy>=1.8",
+    "pre-commit>=3.6",
+]
+
+[project.urls]
+Homepage = "https://github.com/light0921/webscanner"
+Repository = "https://github.com/light0921/webscanner"
+Issues = "https://github.com/light0921/webscanner/issues"
+
+[project.scripts]
+webscanner = "scanner:main"
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "C4"]
+ignore = ["E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["core", "modules", "reports", "utils", "tools"]
+
+[tool.black]
+line-length = 100
+target-version = ["py310"]
+
+[tool.mypy]
+python_version = "3.10"
+ignore_missing_imports = true
+warn_return_any = false
+warn_unused_configs = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["."]
+python_files = ["test_*.py"]
+addopts = "-v --tb=short"

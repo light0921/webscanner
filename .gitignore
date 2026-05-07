@@ -1,17 +1,54 @@
+# Byte-compiled
 __pycache__/
-*.pyc
-*.pyo
-.DS_Store
-.idea/
-.vscode/
+*.py[cod]
 *.egg-info/
+*.egg
+
+# Distribution
 dist/
 build/
 
-# Runtime/test outputs
+# Virtual environments
+venv/
+.venv/
+env/
+.env
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Testing & Linting
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Python
+.python-version
+pip-wheel-metadata/
+
+# Environment
+.env
+.env.local
+*.log
+
+# Runtime outputs
 converted_pocs/
 data/
 scan_report.html
+scan_report.json
+scan_report.csv
+scan_report.sarif
 scan_result.txt
 scan_test_log.txt
 conversion_log.txt
@@ -19,5 +56,8 @@ test_auth.py
 test_browser.ps1
 reports/*.md
 reports/__pycache__/
+.webscanner_progress.json
+oob_data/
 
+# External templates
 nuclei-templates/
